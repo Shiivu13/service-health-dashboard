@@ -9,7 +9,7 @@ npm test               # 30 tests, node:test
 npm run build:static   # dist/: the same page with no server, for GitHub Pages
 ```
 
-Needs Node 20 or newer. There are no dependencies, so `npm install` is not needed.
+Needs Node 22 or newer. There are no dependencies, so `npm install` is not needed.
 
 **Live demo:** https://shiivu13.github.io/service-health-dashboard/ is the static build. GitHub Pages
 can't run a server, so there the page runs the same cleaning and metrics code (`src/`) in the
