@@ -1,0 +1,17 @@
+{
+  "name": "service-health-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Morning dashboard for 30 days of service usage: what got worse, what it costs, what the data got wrong.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "build:static": "node scripts/build-static.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

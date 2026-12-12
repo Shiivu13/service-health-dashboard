@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health</title>
+  <!-- "api": data comes from the Node server. scripts/build-static.js sets "static" for GitHub Pages. -->
+  <meta name="data-source" content="api">
+  <!-- Apply the saved theme before the first paint, so the page never flashes the wrong colours. -->
+  <script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Service health</span>
+      <div class="top-actions">
+        <a class="nav-link" href="#quality" id="quality-link" hidden></a>
+        <button type="button" class="nav-icon" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="6" height="6"/><rect x="7" y="0" width="2" height="3"/><rect x="7" y="13" width="2" height="3"/><rect x="0" y="7" width="3" height="2"/><rect x="13" y="7" width="3" height="2"/><rect x="2" y="2" width="2" height="2"/><rect x="12" y="2" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v2H8v2H6v6h2v2h4v-2h2v4h-2v1H6v-1H4v-2H2V5h2V3h2z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">Ops morning brief</p>
+    <h1 id="headline">Loading…</h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="sub mode-note" id="mode-note" hidden>Static demo: the cleaning and metrics code runs in your browser. Run <code>npm start</code> for the API version.</p>
+  </section>
+
+  <form class="filters" id="filters" autocomplete="off">
+    <label>Service
+      <select name="service" id="f-service"><option value="all">All services</option></select>
+    </label>
+    <label>From <input type="date" name="from" id="f-from"></label>
+    <label>To <input type="date" name="to" id="f-to"></label>
+    <label class="grow">Search services
+      <input type="search" name="q" id="f-q" placeholder="Name or region, e.g. ap-south">
+    </label>
+    <button type="button" class="btn" id="f-reset">Reset</button>
+  </form>
+
+  <main>
+    <div class="bar"><span class="kicker">Needs attention</span></div>
+    <section id="attention" aria-live="polite"></section>
+
+    <div class="bar"><span class="kicker">The numbers</span></div>
+    <section class="kpis" id="kpis"></section>
+    <p class="note" id="comparison-note"></p>
+
+    <div class="bar"><span class="kicker">By day</span></div>
+    <section class="charts">
+      <figure class="chart" id="chart-a"></figure>
+      <figure class="chart" id="chart-b"></figure>
+    </section>
+
+    <div class="bar"><span class="kicker">Services</span><span class="bar-note" id="table-range"></span></div>
+    <section>
+      <div class="table-wrap">
+        <table id="services">
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">Error rate</th>
+              <th scope="col" class="num">p95 (median day)</th>
+              <th scope="col" class="num">Spend</th>
+              <th scope="col" class="num">$ per 1M req</th>
+              <th scope="col">Error rate by day</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Week-over-week change (small text) compares the last 7 days of the range with the 7 days before. Click a row to focus on that service.</p>
+    </section>
+
+    <div class="bar" id="quality"><span class="kicker">Data checks</span></div>
+    <section>
+      <p class="note" id="quality-summary"></p>
+      <ul id="quality-list"></ul>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

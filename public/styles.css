@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Theme
+   Dark is the default. [data-theme="light"] on <html> switches (js/theme.js).
+   Every colour on the page comes from these variables.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d0d1a;        /* page background */
+  --card: #15152b;         /* boxes */
+  --field: #1c1c38;        /* inputs, hover */
+  --ink: #ece9ff;          /* headings, borders */
+  --body: #cfcbea;         /* body text */
+  --soft: #9a95c4;         /* secondary text */
+  --faint: #6f6a98;        /* placeholders */
+  --line: #2b2a4d;         /* dividers, grid */
+  --shadow: #5a4bc0;       /* hard offset shadow */
+  --accent: #d4ff3f;       /* primary buttons, selected row */
+  --on-accent: #10101e;
+  --series: #d4ff3f;       /* chart line */
+  --weekend: rgb(128 114 216 / 0.14);
+  --dots: rgb(128 114 216 / 0.18);
+  --critical: #ff8f7a;
+  --warning: #ffc46b;
+  --ok: #8cf0b0;
+  --focus: #d4ff3f;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f4f2fb;
+  --card: #ffffff;
+  --field: #ebe8f8;
+  --ink: #15152b;
+  --body: #2d2b4a;
+  --soft: #5c5880;
+  --faint: #8d89ad;
+  --line: #dcd8ef;
+  --shadow: #5a4bc0;
+  --accent: #d4ff3f;
+  --on-accent: #10101e;
+  --series: #5a4bc0;
+  --weekend: rgb(90 75 192 / 0.08);
+  --dots: rgb(90 75 192 / 0.10);
+  --critical: #c0392b;
+  --warning: #9a6200;
+  --ok: #1d7a43;
+  --focus: #5a4bc0;
+}
+
+:root {
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --pad: clamp(16px, 2.8vw, 40px);
+  --max: 1180px;
+  --box-shadow: 3px 3px 0 0 var(--shadow);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 14px/1.5 var(--sans);
+  color: var(--body);
+  background-color: var(--paper);
+  /* faint dot grid behind everything */
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+a { color: inherit; }
+code { font-family: var(--mono); font-size: 0.92em; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.top-inner, .hero, .filters, main { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+/* Small uppercase mono label with a square in front: "■ NEEDS ATTENTION" */
+.kicker {
+  font: 600 12px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin: 0;
+}
+.kicker::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  background: var(--ink);
+}
+
+.note { color: var(--soft); font-size: 12px; margin: 8px 0 0; }
+.muted { color: var(--soft); }
+
+/* ==========================================================================
+   Header and hero
+   ========================================================================== */
+
+.top { position: sticky; top: 0; z-index: 5; padding: 12px 0; background: linear-gradient(var(--paper) 70%, transparent); }
+.top-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 24px/1 var(--serif); color: var(--ink); white-space: nowrap;
+  background: var(--card); border: 1px solid var(--ink); box-shadow: var(--box-shadow);
+  padding: 9px 14px;
+}
+/* three stacked bars, the middle one in the accent colour */
+.brand-mark {
+  width: 14px; height: 14px;
+  background: linear-gradient(var(--ink) 0 28%, transparent 28% 36%, var(--accent) 36% 64%, transparent 64% 72%, var(--ink) 72%);
+}
+
+.top-actions { display: flex; align-items: stretch; background: var(--card); border: 1px solid var(--ink); box-shadow: var(--box-shadow); }
+.nav-link, .nav-icon {
+  display: inline-flex; align-items: center; padding: 0 14px; min-height: 40px;
+  font: 600 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; background: none; border: 0; cursor: pointer; white-space: nowrap;
+}
+.nav-link:hover, .nav-icon:hover { background: var(--field); }
+.nav-icon { border-left: 1px solid var(--ink); font-size: 16px; }
+.nav-link[hidden] + .nav-icon { border-left: 0; }
+.nav-icon svg { width: 16px; height: 16px; fill: currentColor; shape-rendering: crispEdges; }
+/* show the icon for the theme you would switch TO */
+[data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
+
+.hero { text-align: center; padding-top: 36px; padding-bottom: 20px; }
+.hero h1 {
+  font: 400 clamp(38px, 6vw, 64px)/1.05 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 14px auto 12px;
+  max-width: 900px;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+[data-theme="light"] .hero h1 em { color: var(--shadow); }
+.hero .sub { color: var(--soft); margin: 0; font: 13px/1.5 var(--mono); }
+.hero .mode-note { margin-top: 6px; font-size: 12px; }
+
+/* ==========================================================================
+   Filters
+   ========================================================================== */
+
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding-top: 18px; padding-bottom: 6px; }
+.filters label {
+  display: flex; flex-direction: column; gap: 6px;
+  font: 600 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft);
+}
+.filters .grow { flex: 1; min-width: 200px; }
+
+input, select {
+  font: 14px var(--sans); color: var(--ink); background: var(--field);
+  border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; min-height: 38px;
+}
+input::placeholder { color: var(--faint); }
+input:hover, select:hover { border-color: var(--soft); }
+
+.btn, .alert button {
+  font: 600 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  min-height: 38px; padding: 0 16px; cursor: pointer;
+  color: var(--ink); background: var(--card); border: 1px solid var(--ink); box-shadow: var(--box-shadow);
+}
+.btn:active, .alert button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 var(--shadow); }
+.alert button { background: var(--accent); color: var(--on-accent); border-color: var(--on-accent); }
+button:disabled { cursor: default; opacity: 0.55; transform: none !important; }
+
+/* ==========================================================================
+   Section bars: a full-width rule with a kicker label
+   ========================================================================== */
+
+.bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 32px; margin-bottom: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.bar .kicker { color: var(--ink); }
+.bar-note { font: 12px var(--mono); color: var(--soft); }
+
+/* ==========================================================================
+   Needs attention
+   ========================================================================== */
+
+#attention { display: grid; gap: 14px; }
+.alert {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: start;
+  background: var(--card); border: 1px solid var(--ink); box-shadow: 4px 4px 0 0 var(--critical);
+  padding: 16px 18px;
+}
+.alert.warning { box-shadow: 4px 4px 0 0 var(--warning); }
+.alert h3 { margin: 0; font: 400 26px/1.15 var(--serif); color: var(--ink); }
+.alert ul { margin: 8px 0 0; padding-left: 18px; }
+.alert button { align-self: center; }
+.all-clear { background: var(--card); border: 1px solid var(--line); padding: 14px 16px; }
+
+/* Status: square + word, never colour alone */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font: 600 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.badge::before { content: ""; width: 8px; height: 8px; background: var(--ok); }
+.badge.critical { color: var(--critical); }
+.badge.critical::before { background: var(--critical); }
+.badge.warning { color: var(--warning); }
+.badge.warning::before { background: var(--warning); }
+.badge.ok { color: var(--soft); }
+
+/* ==========================================================================
+   KPI tiles
+   ========================================================================== */
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.kpi { background: var(--card); border: 1px solid var(--line); padding: 16px; }
+.kpi .label { font: 600 11px/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+.kpi .value { font: 400 44px/1.05 var(--serif); color: var(--ink); margin: 10px 0 6px; letter-spacing: -0.01em; }
+
+.delta { font: 12px var(--mono); }
+.delta.bad { color: var(--critical); }
+.delta.good { color: var(--ok); }
+.delta.flat { color: var(--soft); }
+
+/* ==========================================================================
+   Charts (drawn by js/chart.js)
+   ========================================================================== */
+
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 14px; }
+.chart { margin: 0; background: var(--card); border: 1px solid var(--line); padding: 14px 16px 10px; }
+.chart figcaption { font: 400 22px/1.2 var(--serif); color: var(--ink); margin-bottom: 6px; }
+.chart figcaption span { font: 11px var(--mono); color: var(--soft); }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart .axis text { fill: var(--soft); font: 10px var(--mono); }
+.chart .grid line { stroke: var(--line); }
+.chart .weekend { fill: var(--weekend); }
+.chart .line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--series); stroke: var(--card); stroke-width: 2; }
+.chart .crosshair { stroke: var(--soft); stroke-dasharray: 3 3; }
+.chart .marker line { stroke: var(--critical); stroke-dasharray: 4 3; }
+.chart .marker text { fill: var(--critical); font: 10px var(--mono); text-transform: uppercase; letter-spacing: 0.05em; }
+.chart .empty { fill: var(--soft); font: 13px var(--mono); }
+
+/* ==========================================================================
+   Services table
+   ========================================================================== */
+
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font: 600 11px/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--field); }
+tbody tr.selected { box-shadow: inset 4px 0 0 var(--accent); background: var(--field); }
+[data-theme="light"] tbody tr.selected { box-shadow: inset 4px 0 0 var(--shadow); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.num { text-align: right; white-space: nowrap; }
+td .small { display: block; font-size: 12px; }
+td .region { display: block; font: 11px var(--mono); color: var(--soft); white-space: nowrap; }
+.spark { width: 120px; height: 28px; }
+.spark path { fill: none; stroke: var(--soft); stroke-width: 1.5; }
+tbody tr.selected .spark path { stroke: var(--series); }
+
+/* ==========================================================================
+   Data checks
+   ========================================================================== */
+
+#quality-list { padding-left: 0; list-style: none; margin: 12px 0 56px; }
+#quality-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+#quality-list strong { color: var(--ink); font: 600 13px var(--mono); }
+.tag {
+  display: inline-block; min-width: 76px; margin-right: 10px; padding: 0 6px; text-align: center;
+  font: 600 10px/1.7 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--on-accent); background: var(--accent);
+}
+
+/* ==========================================================================
+   Tooltip, errors
+   ========================================================================== */
+
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 10; white-space: nowrap;
+  font: 12px var(--mono); color: var(--ink);
+  background: var(--card); border: 1px solid var(--ink); box-shadow: var(--box-shadow);
+  padding: 6px 9px;
+}
+.error-banner { color: var(--critical); font-family: var(--mono); }
+
+/* ==========================================================================
+   Phones
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .alert { grid-template-columns: 1fr; }
+  .alert button { justify-self: start; }
+  .alert h3 { font-size: 22px; }
+  .kpi .value { font-size: 36px; }
+  .brand { font-size: 20px; padding: 8px 12px; }
+  .hero { padding-top: 24px; }
+  .nav-link .long { display: none; }
+}
